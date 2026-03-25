@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anam Sayyad — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0e0c0a;
+  --bg2: #161310;
+  --surface: #1e1a16;
+  --text: #f0ebe3;
+  --muted: #7a6e62;
+  --accent: #c4956a;
+  --accent2: #e8b98a;
+  --border: rgba(196,149,106,0.1);
+  --border-hover: rgba(196,149,106,0.28);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Jost',sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.4rem 5rem;background:rgba(14,12,10,0.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:500;color:var(--accent);letter-spacing:0.05em;}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.78rem;letter-spacing:0.18em;text-transform:uppercase;font-weight:400;transition:color 0.25s;}
+.nav-links a:hover{color:var(--accent);}
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;z-index:1;}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:10rem 4rem 6rem 5rem;border-right:1px solid var(--border);}
+.hero-right{display:flex;flex-direction:column;justify-content:flex-end;padding:10rem 5rem 6rem 4rem;}
+.hero-eyebrow{font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);margin-bottom:1.8rem;opacity:0;animation:fadeIn 0.8s ease 0.2s forwards;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(4rem,7vw,6.5rem);font-weight:300;line-height:1;letter-spacing:-0.01em;opacity:0;animation:fadeIn 0.8s ease 0.4s forwards;}
+.hero h1 em{font-style:italic;color:var(--accent);}
+.hero-stat{opacity:0;animation:fadeIn 0.8s ease 0.6s forwards;margin-bottom:3rem;}
+.hero-stat-num{font-family:'Cormorant Garamond',serif;font-size:4rem;font-weight:300;color:var(--accent);line-height:1;}
+.hero-stat-label{font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-top:0.3rem;}
+.hero-desc{font-size:0.95rem;color:var(--muted);max-width:380px;margin-bottom:3rem;line-height:1.85;opacity:0;animation:fadeIn 0.8s ease 0.8s forwards;}
+.hero-ctas{display:flex;flex-direction:column;gap:0.8rem;opacity:0;animation:fadeIn 0.8s ease 1s forwards;}
+.hero-tags{display:flex;flex-wrap:wrap;gap:0.5rem;opacity:0;animation:fadeIn 0.8s ease 1.1s forwards;margin-top:2.5rem;}
+.hero-tag{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);padding:0.4rem 0.9rem;border:1px solid var(--border);border-radius:1px;}
+.btn{display:inline-flex;align-items:center;gap:0.6rem;text-decoration:none;font-family:'Jost',sans-serif;font-size:0.75rem;letter-spacing:0.16em;text-transform:uppercase;font-weight:400;border-radius:1px;transition:all 0.25s;width:fit-content;}
+.btn-filled{background:var(--accent);color:#0e0c0a;padding:0.9rem 2rem;border:1px solid var(--accent);}
+.btn-filled:hover{background:var(--accent2);border-color:var(--accent2);transform:translateY(-1px);}
+.btn-line{background:transparent;color:var(--text);padding:0.9rem 2rem;border:1px solid var(--border-hover);}
+.btn-line:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px);}
+.rule{width:100%;height:1px;background:var(--border);position:relative;z-index:1;}
+.section{padding:6rem 5rem;max-width:1200px;margin:0 auto;position:relative;z-index:1;}
+.section-meta{display:flex;align-items:center;gap:1.5rem;margin-bottom:3.5rem;}
+.section-num{font-family:'Cormorant Garamond',serif;font-size:0.85rem;color:var(--accent);letter-spacing:0.1em;}
+.section-rule{flex:1;height:1px;background:var(--border);}
+.section-name{font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);}
+.section-h{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.2rem);font-weight:300;line-height:1.15;letter-spacing:-0.01em;margin-bottom:3rem;}
+.section-h em{font-style:italic;color:var(--accent);}
+.about-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:5rem;align-items:start;}
+.about-body p{color:var(--muted);margin-bottom:1.2rem;font-size:0.98rem;}
+.skills-list{display:flex;flex-direction:column;border:1px solid var(--border);}
+.skill-item{display:flex;gap:1.5rem;padding:1rem 1.2rem;border-bottom:1px solid var(--border);transition:background 0.2s;align-items:flex-start;}
+.skill-item:last-child{border-bottom:none;}
+.skill-item:hover{background:var(--surface);}
+.skill-cat{font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);min-width:90px;padding-top:4px;flex-shrink:0;}
+.skill-vals{display:flex;flex-wrap:wrap;gap:0.4rem;}
+.skill-val{font-size:0.8rem;color:var(--text);padding:0.15rem 0.6rem;background:var(--bg2);border:1px solid var(--border);}
+.projects-list{display:flex;flex-direction:column;border-top:1px solid var(--border);}
+.project-item{display:grid;grid-template-columns:80px 1fr auto;gap:2rem;padding:2.5rem 0;border-bottom:1px solid var(--border);align-items:start;cursor:default;}
+.project-item:hover .project-title{color:var(--accent);}
+.project-item:hover .project-arrow{color:var(--accent);transform:translate(3px,-3px);}
+.project-n{font-family:'Cormorant Garamond',serif;font-size:0.85rem;color:var(--muted);letter-spacing:0.08em;padding-top:4px;}
+.project-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:500;margin-bottom:0.5rem;transition:color 0.25s;letter-spacing:-0.01em;}
+.project-desc{color:var(--muted);font-size:0.88rem;max-width:560px;line-height:1.75;margin-bottom:1rem;}
+.project-chips{display:flex;flex-wrap:wrap;gap:0.4rem;}
+.chip{font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);padding:0.2rem 0.6rem;border:1px solid var(--border-hover);}
+.project-arrow{font-size:1.2rem;color:var(--border-hover);padding-top:4px;transition:all 0.25s;}
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:1px;}
+.act-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);}
+.edu-cell,.act-cell{background:var(--bg);padding:2rem 2.5rem;transition:background 0.2s;}
+.edu-cell:hover,.act-cell:hover{background:var(--surface);}
+.edu-cell-year{font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);margin-bottom:0.8rem;}
+.edu-cell h3{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:500;margin-bottom:0.4rem;letter-spacing:-0.01em;}
+.edu-cell p,.act-cell p{color:var(--muted);font-size:0.85rem;line-height:1.65;}
+.act-cell-icon{font-size:1.2rem;margin-bottom:0.8rem;opacity:0.5;}
+.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.contact-left h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:300;line-height:1.05;letter-spacing:-0.02em;margin-bottom:1.2rem;}
+.contact-left h2 em{font-style:italic;color:var(--accent);}
+.contact-left p{color:var(--muted);font-size:0.95rem;margin-bottom:2.5rem;max-width:340px;}
+.contact-links-stack{display:flex;flex-direction:column;border:1px solid var(--border);}
+.contact-link-row{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.5rem;border-bottom:1px solid var(--border);text-decoration:none;color:var(--text);transition:background 0.2s,color 0.2s;}
+.contact-link-row:last-child{border-bottom:none;}
+.contact-link-row:hover{background:var(--accent);color:#0e0c0a;}
+.contact-link-row:hover .clr-val,.contact-link-row:hover .clr-arrow{color:#0e0c0a;}
+.clr-label{font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:400;}
+.clr-val{font-size:0.82rem;color:var(--muted);font-family:'Cormorant Garamond',serif;font-style:italic;transition:color 0.2s;}
+.clr-arrow{color:var(--muted);transition:color 0.2s;}
+footer{border-top:1px solid var(--border);padding:2rem 5rem;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1;}
+footer p{color:var(--muted);font-size:0.75rem;letter-spacing:0.12em;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.reveal.visible{opacity:1;transform:none;}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:rgba(196,149,106,0.25);border-radius:2px}
+@media(max-width:900px){
+  nav{padding:1.2rem 1.5rem}.nav-links{display:none}
+  .hero{grid-template-columns:1fr}.hero-left{padding:8rem 1.5rem 3rem;border-right:none;border-bottom:1px solid var(--border)}.hero-right{padding:3rem 1.5rem 4rem}
+  .section{padding:4rem 1.5rem}.about-layout,.contact-layout{grid-template-columns:1fr;gap:3rem}
+  .edu-grid,.act-grid{grid-template-columns:1fr}.project-item{grid-template-columns:40px 1fr;gap:1rem}.project-arrow{display:none}
+  footer{padding:1.5rem;flex-direction:column;gap:0.5rem;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Anam Sayyad</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Frontend Developer · Agentic AI · BCA Student</div>
+    <h1>Anam<br><em>Sayyad</em></h1>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stat">
+      <div class="hero-stat-num">4</div>
+      <div class="hero-stat-label">Projects Delivered</div>
+    </div>
+    <p class="hero-desc">Motivated frontend developer building modern web experiences with React, Node.js, and AI-driven solutions. Based in Pune, Maharashtra — open to internships and collaborations.</p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn btn-filled">View Projects</a>
+      <a href="Anam_Resume__1___1_.pdf" download class="btn btn-line">⬇ Download Resume</a>
+    </div>
+    <div class="hero-tags">
+      <span class="hero-tag">React.js</span>
+      <span class="hero-tag">Node.js</span>
+      <span class="hero-tag">Python</span>
+      <span class="hero-tag">Agentic AI</span>
+      <span class="hero-tag">MongoDB</span>
+    </div>
+  </div>
+</div>
+
+<div class="rule"></div>
+
+<section class="section" id="about">
+  <div class="section-meta reveal"><span class="section-num">01</span><div class="section-rule"></div><span class="section-name">About & Skills</span></div>
+  <div class="about-layout">
+    <div>
+      <h2 class="section-h reveal">Building things<br>that <em>matter.</em></h2>
+      <div class="about-body">
+        <p class="reveal">I'm a BCA student at Bharati Vidyapeeth Institute, Pune (2023–2026), passionate about crafting responsive, user-friendly web applications and exploring AI-driven development.</p>
+        <p class="reveal">I specialize in frontend development with React and modern JavaScript, while also working with Node.js and Express on the backend. My AI work includes building an Agentic AI chatbot for automated code debugging.</p>
+        <p class="reveal">Outside of tech, I play football at college level and bring that same competitive drive to every project I take on.</p>
+      </div>
+    </div>
+    <div class="skills-list reveal">
+      <div class="skill-item"><div class="skill-cat">Web Dev</div><div class="skill-vals"><span class="skill-val">HTML</span><span class="skill-val">CSS</span><span class="skill-val">JavaScript</span><span class="skill-val">React.js</span><span class="skill-val">Node.js</span><span class="skill-val">Express.js</span><span class="skill-val">Bootstrap</span></div></div>
+      <div class="skill-item"><div class="skill-cat">Languages</div><div class="skill-vals"><span class="skill-val">Python</span><span class="skill-val">C#</span><span class="skill-val">Agentic AI</span></div></div>
+      <div class="skill-item"><div class="skill-cat">Database</div><div class="skill-vals"><span class="skill-val">MySQL</span><span class="skill-val">PostgreSQL</span><span class="skill-val">MongoDB</span></div></div>
+      <div class="skill-item"><div class="skill-cat">Tools</div><div class="skill-vals"><span class="skill-val">Git</span><span class="skill-val">GitHub</span><span class="skill-val">REST APIs</span><span class="skill-val">Postman</span><span class="skill-val">VS Code</span></div></div>
+      <div class="skill-item"><div class="skill-cat">Spoken</div><div class="skill-vals"><span class="skill-val">English</span><span class="skill-val">Hindi</span><span class="skill-val">Marathi</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<section class="section" id="projects">
+  <div class="section-meta reveal"><span class="section-num">02</span><div class="section-rule"></div><span class="section-name">Projects</span></div>
+  <h2 class="section-h reveal">Selected <em>work.</em></h2>
+  <div class="projects-list">
+    <div class="project-item reveal">
+      <div class="project-n">01 —</div>
+      <div class="project-body">
+        <div class="project-title">Myntra Clone — E-Commerce</div>
+        <p class="project-desc">Full-stack e-commerce platform with product listing, search, filters, shopping cart, and user authentication. Designed for seamless experience across all devices.</p>
+        <div class="project-chips"><span class="chip">React.js</span><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">MongoDB</span><span class="chip">REST APIs</span></div>
+      </div>
+      <div class="project-arrow">↗</div>
+    </div>
+    <div class="project-item reveal">
+      <div class="project-n">02 —</div>
+      <div class="project-body">
+        <div class="project-title">Agentic AI Chatbot</div>
+        <p class="project-desc">AI-powered chatbot capable of understanding user queries, performing automated debugging, and providing intelligent solutions with advanced conversational logic.</p>
+        <div class="project-chips"><span class="chip">Python</span><span class="chip">Agentic AI</span><span class="chip">Automation</span><span class="chip">NLP</span></div>
+      </div>
+      <div class="project-arrow">↗</div>
+    </div>
+    <div class="project-item reveal">
+      <div class="project-n">03 —</div>
+      <div class="project-body">
+        <div class="project-title">Recipe Finder App</div>
+        <p class="project-desc">Dynamic recipe search using public APIs to fetch real-time recipes by ingredients or dish name, with filters and a fully responsive interface.</p>
+        <div class="project-chips"><span class="chip">React.js</span><span class="chip">JavaScript</span><span class="chip">REST APIs</span><span class="chip">Axios</span></div>
+      </div>
+      <div class="project-arrow">↗</div>
+    </div>
+    <div class="project-item reveal">
+      <div class="project-n">04 —</div>
+      <div class="project-body">
+        <div class="project-title">Commercial AC Service Website</div>
+        <p class="project-desc">Responsive business website for Grand Cool Refrigerator & AC with service details and direct WhatsApp integration for customer inquiries.</p>
+        <div class="project-chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">WhatsApp API</span></div>
+      </div>
+      <div class="project-arrow">↗</div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<section class="section" id="education">
+  <div class="section-meta reveal"><span class="section-num">03</span><div class="section-rule"></div><span class="section-name">Education & Activities</span></div>
+  <h2 class="section-h reveal">Academic <em>journey.</em></h2>
+  <div class="edu-grid reveal">
+    <div class="edu-cell">
+      <div class="edu-cell-year">2023 – 2026</div>
+      <h3>Bachelor of Computer Applications</h3>
+      <p>Bharati Vidyapeeth Institute of Management & Entrepreneurship Development, Pune</p>
+    </div>
+    <div class="edu-cell">
+      <div class="edu-cell-year">2021 – 2023</div>
+      <h3>Higher Secondary (12th)</h3>
+      <p>Kalmadi Shamrao Junior College, Pune</p>
+    </div>
+  </div>
+  <div class="act-grid reveal">
+    <div class="act-cell"><div class="act-cell-icon">⚽</div><p>Represented college in Football and Tug of War tournaments at college level.</p></div>
+    <div class="act-cell"><div class="act-cell-icon">🤖</div><p>Completed Agentic AI Certification and built an AI agent for automated code debugging.</p></div>
+    <div class="act-cell"><div class="act-cell-icon">💻</div><p>Actively participates in classroom discussions and regularly practises coding and web development.</p></div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<section class="section" id="contact" style="padding-bottom:5rem">
+  <div class="section-meta reveal"><span class="section-num">04</span><div class="section-rule"></div><span class="section-name">Contact</span></div>
+  <div class="contact-layout">
+    <div class="contact-left reveal">
+      <h2>Let's work<br><em>together.</em></h2>
+      <p>Open to internship opportunities, collaborations, and interesting projects. Feel free to reach out anytime.</p>
+      <a href="Anam_Resume__1___1_.pdf" download class="btn btn-filled">⬇ Download Resume</a>
+    </div>
+    <div class="contact-links-stack reveal">
+      <a href="mailto:anamsayyad30@gmail.com" class="contact-link-row"><span class="clr-label">Email</span><span class="clr-val">anamsayyad30@gmail.com</span><span class="clr-arrow">↗</span></a>
+      <a href="https://www.linkedin.com/in/anam-sayyad-aa6550296" target="_blank" class="contact-link-row"><span class="clr-label">LinkedIn</span><span class="clr-val">anam-sayyad</span><span class="clr-arrow">↗</span></a>
+      <a href="tel:+919322741186" class="contact-link-row"><span class="clr-label">Phone</span><span class="clr-val">+91 93227 41186</span><span class="clr-arrow">↗</span></a>
+      <a href="Anam_Resume__1___1_.pdf" download class="contact-link-row"><span class="clr-label">Resume</span><span class="clr-val">Download PDF</span><span class="clr-arrow">⬇</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Anam Sayyad</p>
+  <p>Pune, Maharashtra · Open to opportunities</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach((el, i) => {
+    el.style.transitionDelay = (i % 4) * 0.08 + 's';
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>
